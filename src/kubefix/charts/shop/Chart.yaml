@@ -1,0 +1,5 @@
+apiVersion: v2
+name: shop
+description: A small shop that shows its version
+type: application
+version: 0.1.0

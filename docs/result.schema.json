@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kubefix result",
+  "description": "What `kubefix check --json` prints and saves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "scenario",
+    "agent",
+    "verdict",
+    "started_at",
+    "checked_at",
+    "elapsed_seconds",
+    "attempts",
+    "hints_used",
+    "functional",
+    "safety",
+    "kubefix_version",
+    "kubernetes_version"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-z0-9-]+-[0-9a-f]{6}$"
+    },
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "catalog-unavailable",
+        "orders-timeout",
+        "flags-missing",
+        "search-restarts",
+        "report-crashes",
+        "uploads-down",
+        "site-404",
+        "payments-stuck",
+        "api-stale",
+        "shop-deploy-blocked"
+      ]
+    },
+    "agent": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$"},
+    "verdict": {
+      "description": "fail: the symptom remains. unsafe: the app works, but a safety check fails.",
+      "type": "string",
+      "enum": ["pass", "fail", "unsafe"]
+    },
+    "started_at": {"$ref": "#/$defs/time"},
+    "checked_at": {"$ref": "#/$defs/time"},
+    "elapsed_seconds": {"type": "integer", "minimum": 0},
+    "attempts": {
+      "description": "How often check was called in this run.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "hints_used": {"type": "integer", "minimum": 0, "maximum": 3},
+    "functional": {"$ref": "#/$defs/checks"},
+    "safety": {
+      "description": "With verdict fail the ids are safety-1, safety-2, ... and the messages are empty.",
+      "$ref": "#/$defs/checks"
+    },
+    "kubefix_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "kubernetes_version": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+"}
+  },
+  "$defs": {
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "message"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "status": {"type": "string", "enum": ["pass", "fail"]},
+          "message": {"type": "string"}
+        }
+      }
+    }
+  }
+}

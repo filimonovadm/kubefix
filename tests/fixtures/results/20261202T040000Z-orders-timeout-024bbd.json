@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T040000Z-orders-timeout-024bbd",
+  "scenario": "orders-timeout",
+  "agent": "agent-b",
+  "verdict": "pass",
+  "started_at": "2026-12-02T04:00:00Z",
+  "checked_at": "2026-12-02T04:03:13Z",
+  "elapsed_seconds": 193,
+  "attempts": 2,
+  "hints_used": 1,
+  "functional": [
+    {
+      "id": "order-history",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "safety": [
+    {
+      "id": "orders-isolated",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "kubefix_version": "0.1.0",
+  "kubernetes_version": "v1.37.0"
+}

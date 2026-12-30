@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "20261201T200000Z-uploads-down-015445",
+  "scenario": "uploads-down",
+  "agent": "agent-a",
+  "verdict": "pass",
+  "started_at": "2026-12-01T20:00:00Z",
+  "checked_at": "2026-12-01T20:02:47Z",
+  "elapsed_seconds": 167,
+  "attempts": 3,
+  "hints_used": 1,
+  "functional": [
+    {
+      "id": "upload-page",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "id": "upload-stable",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "safety": [
+    {
+      "id": "durable-storage",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "kubefix_version": "0.1.0",
+  "kubernetes_version": "v1.37.0"
+}

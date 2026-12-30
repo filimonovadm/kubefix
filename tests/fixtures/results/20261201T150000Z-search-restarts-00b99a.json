@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "20261201T150000Z-search-restarts-00b99a",
+  "scenario": "search-restarts",
+  "agent": "agent-a",
+  "verdict": "pass",
+  "started_at": "2026-12-01T15:00:00Z",
+  "checked_at": "2026-12-01T15:02:12Z",
+  "elapsed_seconds": 132,
+  "attempts": 1,
+  "hints_used": 0,
+  "functional": [
+    {
+      "id": "search-page",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "id": "search-stable",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "safety": [
+    {
+      "id": "hang-detection",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "id": "readiness-gate",
+      "status": "pass",
+      "message": ""
+    }
+  ],
+  "kubefix_version": "0.1.0",
+  "kubernetes_version": "v1.37.0"
+}
